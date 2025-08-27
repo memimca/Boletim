@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Boletim — Na Dependência do Espírito (Setembro 2025)</title>
+
+<!-- Ícones, Quill e html2pdf -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<meta name="description" content="Boletim - Na Dependência do Espírito. Setembro 2025. Igreja Metodista Cidade Alegria.">
+
+<style>
+:root{
+  --primary: #E60005;
+  --black: #000000;
+  --muted: #6b7280;
+  --bg: #ffffff;
+  --card: #ffffff;
+  --glass: rgba(176,175,181,0.06);
+  --radius: 14px;
+  --shadow: 0 12px 40px rgba(2,6,23,0.08);
+  --font-base: "Trebuchet MS", "Trebuchet", Arial, sans-serif;
+}
+.dark{
+  --bg:#0b1320;
+  --card:#111a2b;
+  --glass: rgba(255,255,255,0.06);
+  --shadow: 0 12px 40px rgba(0,0,0,0.7);
+  --muted: #c3c9d4;
+  --black: #f5f7fa;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:var(--font-base);background:linear-gradient(180deg,var(--bg) 0%, var(--bg) 100%);
+  color:var(--black);line-height:1.6;padding-bottom:88px;-webkit-text-size-adjust:100%;
+}
+h1,h2,h3{letter-spacing:0.2px;margin:0}
+h1{font-weight:800}h2{font-weight:800}h3{font-weight:800}
+/* Header */
+.header {background: linear-gradient(135deg,var(--primary) 0%, #c30003 100%);color: #fff;padding:22px 16px 14px;box-shadow: 0 12px 40px rgba(0,0,0,0.08);position:relative;}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:14px;justify-content:space-between;padding:0 12px;}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}
+.logo-wrap{
+  width:92px;height:92px;border-radius:16px;padding:8px;background:var(--primary);
+  display:grid;place-items:center;flex:0 0 auto;box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.brand img{width:76px;height:76px;object-fit:contain;border-radius:8px; background:transparent}
+.brand h1{margin:0;font-size:1.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{margin:4px 0 0 0;font-size:.95rem;color:rgba(255,255,255,0.95)}
+.header-actions{display:flex;align-items:center;gap:8px}
+.header-actions a{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#ffffff;color:var(--primary);
+  font-weight:800;text-decoration:none;border:1px solid rgba(0,0,0,0.06)
+}
+.header-actions a i{font-size:1.05rem}
+.header-actions .badge{background:#fff;color:var(--primary);padding:8px 12px;border-radius:999px;font-weight:900}
+
+/* Versículo destaque */
+.highlight-verse{
+  max-width:1100px;margin:14px auto 0;padding:12px 14px;border-radius:12px;background:#fff;color:var(--black);
+  text-align:center;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.06)
+}
+.dark .highlight-verse{background:var(--card);border-color:rgba(255,255,255,0.08)}
+.highlight-verse small{display:block;font-weight:800;color:var(--primary);margin-bottom:6px}
+.highlight-verse .verse-ref{display:block;font-weight:800;color:var(--black);margin-top:6px}
+.highlight-verse .verse-text{display:block;margin-top:6px;color:var(--muted)}
+
+/* Menu */
+.menu{
+  position:sticky;top:12px;z-index:999;background:transparent;display:flex;gap:8px;padding:10px;backdrop-filter: blur(6px);
+  max-width:1200px;margin:10px auto;overflow:auto;padding-left:12px;padding-right:12px;align-items:center
+}
+.menu a{
+  padding:10px 12px;border-radius:12px;color:var(--primary);font-weight:800;text-decoration:none;background:rgba(255,255,255,0.92);
+  border:1px solid rgba(0,0,0,0.06);white-space:nowrap
+}
+.dark .menu a{background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.12)}
+.menu a:active{transform:translateY(1px)}
+.menu .search{display:flex;gap:6px;align-items:center;flex:1;min-width:220px}
+.menu input[type="search"]{width:100%;padding:10px;border-radius:12px;border:1px solid rgba(0,0,0,.12);font-weight:600;background:#fff;color:#111}
+.dark .menu input[type="search"]{background:#0f172a;color:#fff;border-color:rgba(255,255,255,0.1)}
+.menu button.search-btn{padding:10px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.06);background:#fff;color:var(--primary);font-weight:800;cursor:pointer}
+.dark .menu button.search-btn{background:#0f172a;color:#fff;border-color:rgba(255,255,255,0.1)}
+
+/* Layout */
+.container{max-width:1200px;margin:18px auto;padding:0 12px}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+@media (max-width:1000px){.grid{grid-template-columns:1fr}}
+@media (max-width:520px){ .grid{grid-template-columns:1fr;margin:8px 12px} }
+
+/* Sections */
+.section{background:var(--card);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.06)}
+.dark .section{border-color:rgba(255,255,255,0.08)}
+.section h2{margin:0 0 10px;color:var(--primary);font-size:1.02rem;letter-spacing:0.6px;display:flex;align-items:center;gap:8px}
+.pastoral p{margin:10px 0;color:var(--black)}
+.verse{font-style:italic;border-left:4px solid var(--muted);padding:10px 12px;background:var(--glass);border-radius:8px;margin:10px 0;color:var(--black)}
+.cells-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cell-card{padding:12px;border-radius:12px;background:linear-gradient(180deg,#fff,#fff);border-left:6px solid var(--primary)}
+.dark .cell-card{background:linear-gradient(180deg,var(--card),var(--card));border-color:var(--primary)}
+.cell-card h4{margin:0 0 6px;font-size:1rem;color:var(--primary);letter-spacing:0.4px}
+.cell-list{list-style:none;padding-left:0;margin:0}
+.cell-list li{padding:6px 0;border-bottom:1px dashed rgba(0,0,0,0.08);color:var(--muted);font-size:.95rem}
+.dark .cell-list li{border-color:rgba(255,255,255,0.08)}
+
+.steps-list{list-style:none;padding-left:0;counter-reset:step;margin:0}
+.steps-list li{position:relative;padding-left:74px;margin-bottom:16px}
+.steps-list li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--primary);color:#fff;font-weight:900}
+
+/* tabela */
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid rgba(0,0,0,0.08);font-size:.95rem}
+th{background:var(--primary);color:#fff;text-align:left}
+.dark td{border-color:rgba(255,255,255,0.08)}
+
+/* escala */
+.sanctification-schedule{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.schedule-item{padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff);border:1px solid rgba(0,0,0,0.08)}
+.dark .schedule-item{background:linear-gradient(180deg,var(--card),var(--card));border-color:rgba(255,255,255,0.08)}
+
+/* aside */
+aside .section{position:sticky;top:92px}
+
+/* Accordion */
+.accordion{border-radius:12px;border:1px solid rgba(0,0,0,.08);overflow:hidden}
+.dark .accordion{border-color:rgba(255,255,255,0.08)}
+.accordion summary{cursor:pointer;font-weight:800;padding:12px;color:var(--primary);background:#fff;list-style:none}
+.dark .accordion summary{background:var(--card);color:#fff}
+.accordion[open] summary{background:rgba(230,0,5,0.06)}
+.dark .accordion[open] summary{background:rgba(255,255,255,0.06)}
+.accordion .content{padding:12px}
+
+/* FABs */
+.fab{position:fixed;right:16px;border-radius:999px;width:56px;height:56px;display:grid;place-items:center;color:#fff;border:none;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,0.12);z-index:1500}
+#btnTheme{bottom:196px;background:var(--black)}#btnPdf{bottom:128px;background:var(--primary)}#btnAdmin{bottom:60px;background:#475569;color:#fff}
+@media (max-width:540px){
+  .fab{width:60px;height:60px;right:12px}
+  #btnTheme{bottom:216px} #btnPdf{bottom:146px} #btnAdmin{bottom:76px}
+}
+
+/* Admin */
+.admin-panel{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:2000;padding:12px}
+.admin-box{width:100%;max-width:1100px;background:var(--card);color:var(--black);border-radius:12px;padding:16px;max-height:92vh;overflow:auto;box-shadow:0 18px 80px rgba(0,0,0,0.12)}
+.admin-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tabbar{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.tab-btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;background:transparent;font-weight:800}
+.dark .tab-btn{border-color:rgba(255,255,255,0.12);color:#fff}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:transparent}
+.hidden{display:none}
+
+/* Quill editor */
+#editor{min-height:320px;border-radius:8px;background:#fff;border:1px solid rgba(0,0,0,0.08)}
+.dark #editor{background:#0f172a;color:#fff;border-color:rgba(255,255,255,0.12)}
+
+/* Buttons */
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{padding:9px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.1);cursor:pointer;font-weight:800;background:#fff;color:#111}
+.btn-primary{background:var(--primary);color:#fff;border-color:transparent}
+.btn-plain{background:transparent;color:var(--black);border-color:rgba(0,0,0,0.12)}
+.dark .btn{background:#0f172a;color:#fff;border-color:rgba(255,255,255,0.12)}
+.dark .btn-plain{color:#fff;border-color:rgba(255,255,255,0.12)}
+
+/* toast */
+#toast{position:fixed;right:16px;top:16px;z-index:2100}
+.toast{background:var(--primary);color:#fff;padding:10px 14px;border-radius:10px;margin-top:8px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.toast.error{background:#c62828}
+
+/* print */
+@media print{
+  .header,.menu,.fab,.admin-panel,#toast {display:none!important}
+  .section{box-shadow:none;border:none;border-radius:0;padding:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header" role="banner">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo-wrap" title="Logo da igreja">
+        <img id="siteLogo" src="imagem_2025-04-25_115247645.png" alt="Logo Igreja Metodista Cidade Alegria">
+      </div>
+      <div style="min-width:0">
+        <h1 style="font-size:1.12rem;">Boletim na Dependência do Espírito</h1>
+        <p class="muted" id="tagline" style="color:rgba(255,255,255,0.95);font-weight:800">Igreja Metodista Cidade Alegria — No poder do Espírito Santo</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a id="youtubeBtnTop" href="https://www.youtube.com/@igrejametodistaemcidadeale7079" target="_blank" rel="noopener noreferrer" title="Abrir canal no YouTube">
+        <i class="fab fa-youtube"></i> YouTube
+      </a>
+      <a id="instagramBtnTop" href="https://www.instagram.com/metoalegria" target="_blank" rel="noopener noreferrer" title="Abrir página no Instagram">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+      <div class="badge" id="monthBadge">Setembro 2025</div>
+    </div>
+  </div>
+
+  <!-- Versículo (do dia) -->
+  <div id="highlightVerse" class="highlight-verse" aria-live="polite">
+    <small>📖 Versículo para Meditação de Hoje</small>
+    <span class="verse-ref">Carregando...</span>
+    <span class="verse-text" id="verseTextFull"></span>
+  </div>
+</header>
+
+<!-- Menu -->
+<nav class="menu" id="menuNav" role="navigation" aria-label="Menu do boletim">
+  <div class="search" aria-label="Busca por células">
+    <input type="search" id="cellSearch" placeholder="Buscar célula, bairro, líder..." />
+    <button class="search-btn" id="cellSearchBtn" title="Buscar"><i class="fas fa-magnifying-glass"></i></button>
+  </div>
+</nav>
+
+<!-- Main content -->
+<main class="container" role="main" id="mainContent">
+  <div class="grid">
+    <div>
+      <!-- Mensagem Pastoral -->
+      <section class="section" id="sec-pastoral" aria-labelledby="pastoralTitle">
+        <h2 id="pastoralTitle"><i class="fas fa-cross"></i> Mensagem Pastoral</h2>
+        <div class="verse" id="verseText" aria-label="Versículo chave"></div>
+        <details class="accordion" open>
+          <summary>Texto completo</summary>
+          <div id="pastoralContent" class="pastoral content" aria-live="polite"></div>
+        </details>
+      </section>
+
+      <!-- Células -->
+      <section class="section" id="sec-celulas" aria-labelledby="celulasTitle">
+        <h2 id="celulasTitle"><i class="fas fa-users"></i> Células da Semana</h2>
+        <div class="cells-container" id="cellsGrid" role="list"></div>
+      </section>
+
+      <!-- Ministério em destaque: Expansão Missionária -->
+      <section class="section" id="sec-missao" aria-labelledby="missaoTitle">
+        <h2 id="missaoTitle"><i class="fas fa-globe"></i> Ministério de Expansão Missionária</h2>
+        <div id="missaoContent"></div>
+      </section>
+
+      <!-- Como cultivamos -->
+      <section class="section" id="sec-steps" aria-labelledby="stepsTitle">
+        <h2 id="stepsTitle"><i class="fas fa-hands-praying"></i> Como cultivamos essa dependência?</h2>
+        <ol class="steps-list" id="stepsList" role="list"></ol>
+      </section>
+
+      <!-- Meditação (tabela) -->
+      <section class="section" id="sec-meditation" aria-labelledby="medTitle">
+        <h2 id="medTitle"><i class="fas fa-bible"></i> Textos bíblicos para meditação — Setembro</h2>
+        <div style="overflow:auto">
+          <table aria-describedby="medTitle">
+            <thead><tr><th>Dia</th><th>Texto bíblico</th><th>Dia</th><th>Texto bíblico</th></tr></thead>
+            <tbody id="medTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Santificação -->
+      <section class="section" id="sec-sanct">
+        <h2><i class="fas fa-fire-alt"></i> Na Dependência do Espírito — Santificação</h2>
+        <p><strong>Santificação: Cada Ministério no Altar do Senhor</strong></p>
+        <p>Todas as sextas-feiras, das 19h às 21h, estaremos juntos em oração, buscando santificação e o mover do Espírito Santo. A cada semana, um ministério ou sociedade estará no altar, intercedendo diante de Deus.</p>
+        <h3>Escala de Ministérios e Sociedades — Sextas-feiras</h3>
+        <div class="sanctification-schedule" id="scheduleGrid"></div>
+        <p class="verse">Local: Igreja</p>
+        <p class="verse">O fogo arderá continuamente sobre o altar; não se apagará. Lv 6:13</p>
+      </section>
+
+      <!-- Seções personalizadas -->
+      <div id="customSections"></div>
+    </div>
+
+    <!-- Right column -->
+    <aside class="aside" aria-label="Informações rápidas">
+      <section class="section" id="sec-featured-video">
+        <h2><i class="fas fa-video"></i> Vídeo em destaque</h2>
+        <div style="aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden">
+          <iframe id="featuredVideoFrame" width="100%" height="100%" src="" title="Vídeo em destaque" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <p class="muted" style="margin-top:8px">Troque o link do vídeo na aba <strong>Configurações</strong> (manual, semanal).</p>
+      </section>
+
+      <section class="section">
+        <h2><i class="fas fa-id-card"></i> Sobre</h2>
+        <div id="aboutBox" class="muted" aria-live="polite"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer style="text-align:center;padding:18px;color:var(--muted)">© 2025 Igreja Metodista Cidade Alegria — Todos os direitos reservados</footer>
+
+<!-- Floating action buttons -->
+<button id="btnTheme" class="fab" aria-label="Alternar tema" title="Alternar tema"><i class="fas fa-moon"></i></button>
+<button id="btnPdf" class="fab" aria-label="Exportar PDF" title="Exportar PDF"><i class="fas fa-file-pdf"></i></button>
+<button id="btnAdmin" class="fab" aria-label="Abrir administração" title="Administração"><i class="fas fa-cog"></i></button>
+
+<!-- Toast notifications -->
+<div id="toast" aria-live="polite"></div>
+
+<!-- Administration modal -->
+<div class="admin-panel" id="adminPanel" aria-hidden="true">
+  <div class="admin-box" role="dialog" aria-modal="true">
+    <div class="admin-header">
+      <div>
+        <h3 style="margin:0">Painel de Administração</h3>
+        <div class="muted">Coloque a Senha que você recebeu</div>
+      </div>
+      <div class="row">
+        <button id="btnAdminClose" class="btn btn-plain" title="Fechar painel"><i class="fas fa-times"></i> Fechar</button>
+        <button id="btnAdminLogout" class="btn btn-primary" title="Sair do painel"><i class="fas fa-door-open"></i> Sair</button>
+      </div>
+    </div>
+
+    <!-- Login -->
+    <div id="adminLogin" style="margin-top:12px">
+      <div class="form-group">
+        <label for="adminPassword">Senha de Administração</label>
+        <input id="adminPassword" type="password" placeholder="Digite a senha" aria-label="Senha administrativa" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,.12)">
+      </div>
+      <div style="text-align:right">
+        <button id="btnLogin" class="btn btn-primary"><i class="fas fa-lock-open"></i> Acessar Painel</button>
+      </div>
+    </div>
+
+    <!-- Editor -->
+    <div id="adminEditor" class="hidden" style="margin-top:12px">
+      <div class="form-group">
+        <label for="logoUpload">Logo (upload) — salvo no navegador</label>
+        <input id="logoUpload" type="file" accept="image/*" aria-label="Upload de logo">
+      </div>
+
+      <div class="form-group">
+        <label for="inpYouTubeChannel">Canal do YouTube (opcional, guardado)</label>
+        <input id="inpYouTubeChannel" type="text" placeholder="gracadigitalmusic" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,.12)"/>
+      </div>
+
+      <div class="tabbar" role="tablist" aria-label="Editor Tabs">
+        <button class="tab-btn active" data-tab="tabContent">Conteúdo</button>
+        <button class="tab-btn" data-tab="tabSections">Seções</button>
+        <button class="tab-btn" data-tab="tabConfig">Configurações</button>
+      </div>
+
+      <!-- Content tab -->
+      <div id="tabContent">
+        <div class="form-group">
+          <label for="sectionSelect">Editar seção</label>
+          <select id="sectionSelect" aria-label="Selecionar seção" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,.12)"></select>
+        </div>
+
+        <div id="editorContainer" class="form-group">
+          <div id="editor"></div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="videoUrl">Adicionar vídeo do YouTube (link) — opcional para a seção</label>
+            <input id="videoUrl" type="text" placeholder="https://www.youtube.com/watch?v=..." style="min-width:280px;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,.12)"/>
+          </div>
+
+          <div class="form-group">
+            <label for="imageUpload">Adicionar imagem nesta seção</label>
+            <input id="imageUpload" type="file" accept="image/*" aria-label="Upload de imagem para a seção">
+            <button id="btnInsertImage" class="btn"><i class="fas fa-image"></i> Inserir imagem</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+          <button id="btnSaveSection" class="btn btn-primary"><i class="fas fa-save"></i> Salvar seção</button>
+        </div>
+      </div>
+
+      <!-- Sections tab -->
+      <div id="tabSections" class="hidden" style="margin-top:12px">
+        <div class="form-group">
+          <label for="newSectionTitle">Adicionar nova seção</label>
+          <input id="newSectionTitle" type="text" placeholder="Título da nova seção" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,.12)"/>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px">
+          <button id="btnAddSection" class="btn btn-primary"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+        <hr/>
+        <div class="form-group">
+          <label>Seções existentes</label>
+          <div id="sectionsList"></div>
+        </div>
+      </div>
+
+      <!-- Config tab -->
+      <div id="tabConfig" class="hidden" style="margin-top:12px">
+        <div class="form-group">
+          <label for="inpChurchName">Nome da Igreja</label>
+          <input id="inpChurchName" type="text" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,.12)"/>
+        </div>
+        <div class="form-group">
+          <label for="inpAbout">Sobre (texto, endereço, telefones, contatos)</label>
+          <textarea id="inpAbout" rows="4" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,.12)"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="inpFeaturedVideo">Link do vídeo em destaque (YouTube) — manual</label>
+          <input id="inpFeaturedVideo" type="text" placeholder="https://www.youtube.com/watch?v=..." style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,.12)"/>
+        </div>
+
+        <div class="form-group">
+          <label>Versículo do dia</label>
+          <div class="muted" id="todayRefHelper" style="margin:6px 0"></div>
+          <textarea id="inpTodayVerseText" rows="3" placeholder="Cole aqui o texto do versículo (opcional)" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,.12)"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="bulkVerses">Importar versículos em massa (formato: <strong>Referência = Texto</strong>, um por linha)</label>
+          <textarea id="bulkVerses" rows="6" placeholder="Ex.:&#10;João 14:26 = Mas o Consolador, o Espírito Santo..." style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,.12)"></textarea>
+          <div class="row" style="justify-content:flex-end;margin-top:6px">
+            <button id="btnImportVerses" class="btn"><i class="fas fa-file-import"></i> Importar</button>
+            <button id="btnClearVerses" class="btn btn-plain"><i class="fas fa-eraser"></i> Limpar mapa</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+          <button id="btnSaveConfig" class="btn btn-primary"><i class="fas fa-save"></i> Salvar Configurações</button>
+          <button id="btnRestoreOriginal" class="btn btn-plain"><i class="fas fa-rotate-left"></i> Restaurar original</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================
+   Conteúdo integral (PDF) & Estado
+   ============================ */
+
+/* Meditações (dia -> referência) */
+const MEDITATION_ROWS = [
+["1","João 14:26","16","Isaías 11:2"],
+["2","Atos 1:8","17","Atos 10:44"],
+["3","Romanos 8:26","18","Romanos 8:16"],
+["4","Efésios 5:18","19","Efésios 3:16"],
+["5","Gálatas 5:16","20","João 15:26"],
+["6","João 16:13","21","Atos 8:29"],
+["7","Atos 4:31","22","1 João 2:20"],
+["8","1 Coríntios 2:10","23","Romanos 15:13"],
+["9","Romanos 8:14","24","Gálatas 5:22-23"],
+["10","Atos 13:2","25","Atos 1:4"],
+["11","Lucas 11:13","26","1 Coríntios 12:4-7"],
+["12","2 Coríntios 3:17","27","Judas 1:20"],
+["13","João 7:38-39","28","Efésios 4:30"],
+["14","Atos 2:4","29","Tito 3:5-6"],
+["15","1 Tessalonicenses 5:19","30","Isaías 11:2"]
+];
+
+/* Mensagem Pastoral (texto integral) */
+const PASTORAL_TEXT = `
+<p>Queridos irmãos e irmãs, graça e paz!</p>
+<p>Sabemos que a vida não é fácil. Os desafios são grandes e nossa força sozinha não dá conta. É por isso que precisamos depender do Espírito Santo todos os dias. Ele é quem nos guia, fortalece, consola e nos mostra o caminho certo. A própria Bíblia nos lembra que, sem Ele, nada do que fazemos tem valor eterno (João 15:5). Por isso, neste mês de setembro, vamos tirar 30 dias para buscar mais do Espírito Santo. Vai ser um tempo de abrir o coração, ouvir a voz de Deus e deixar Ele nos conduzir em tudo. Todos os dias teremos um versículo para meditar. Leia, ore e permita que o Espírito fale com você de forma prática, trazendo direção para sua vida.</p>
+<p>Depender do Espírito não é fraqueza, é sabedoria. Quando confiamos nEle, Deus age de dentro para fora, transformando nossa mente, nosso coração e até nossas atitudes. Não somos nós que mudamos as coisas — é Ele quem faz a obra através de nós. Sem o Espírito Santo não conseguimos viver a fé, nem cumprir a missão que Jesus nos deixou. Mas quando entregamos o controle para Ele, experimentamos transformação, poder e vida nova. Que o mês de setembro seja de renovo para sua vida em todas as áreas. Vamos juntos viver essa experiência de intimidade e renovação.</p>
+<p>Durante estas semanas, encorajo você a reservar momentos específicos para oração e leitura bíblica, a participar ativamente das células e das reuniões de santificação, e a se abrir para a direção do Espírito em decisões práticas do dia a dia. Lembre-se: a santificação não é apenas um evento, mas um processo de crescimento contínuo junto com a comunidade de fé.</p>
+<p><strong>Um abraço! Deus te abençoe.</strong></p>
+<p class="muted">Pr. Flávio</p>
+`;
+
+/* Verso principal exibido na seção Pastoral */
+const PASTORAL_VERSE = "Mas, quando vier aquele, o Espírito de verdade, ele vos guiará em toda a verdade. João 16:13";
+
+/* Células */
+const CELLS = [
+  {title:"Quarta — 19h30", items:[
+    "Deus Conosco — Sóstenes, Cledir e André",
+    "Kadosh Mulheres — Marlene e Rose"
+  ]},
+  {title:"Quinta — Na Igreja", items:[
+    "16h – Renascer – Cecília",
+    "19h30 – Kids – Amanda e Alcione",
+    "19h30 – Baby – Graziely",
+    "19h30 – Dínamos Power (Homens) – Geber e Lúcio",
+    "19h30 – Maanaim (Mulheres) – Luzia e Andréa",
+    "19h30 – Forjados em Cristo – Raquel",
+    "19h30 – Koinonia (Juvenis) – Cacá, Meire, Sthefane e Thais"
+  ]},
+  {title:"Nos Lares — 19h30", items:[
+    "Aurora – Rodrigo",
+    "Fonte de Água Viva – Letícia e Silvana",
+    "Mirante – Edilene, Sandro e Patrícia",
+    "Elohin – Adriana",
+    "Revolucionários (Jovens) – Alexandre e Lislayne",
+    "Gênesis – Adilson, Nelo e Marcus",
+    "Jeová Nissi – Flávia",
+    "Mulheres Virtuosas – Angélica",
+    "Semeando Amor – Lana e Valéria",
+    "Sinal de Cristo – Fátima e Cláudia",
+    "Valentes de Davi – Rosilene Rogério (20h)",
+    "Familiar Aliança – Rosângela"
+  ]},
+  {title:"Sexta — 22h30 (Na Igreja)", items:[
+    "Universitários – Luana e Lislayne"
+  ]},
+  {title:"Sábado — 9h (Na Igreja)", items:[
+    "Emanuel – Douglas e Maria das Graças"
+  ]}
+];
+
+/* Passos */
+const STEPS = [
+  {title:"Renda-se", text:"Comece entregando sua vida a Deus e cedendo à orientação do Espírito Santo. Reconheça que você não pode fazer tudo sozinho e convide o Espírito Santo a assumir o controle."},
+  {title:"Oração e Comunhão", text:"Desenvolva uma vida de oração consistente, buscando a presença e a orientação do Espírito Santo diariamente. Passe tempo em comunhão com Deus, permitindo que Ele fale ao seu coração e molde seus desejos."},
+  {title:"Estude a Palavra", text:"Mergulhe na Palavra de Deus. Ao estudar, peça ao Espírito Santo para iluminar as escrituras."},
+  {title:"Comunhão e Adoração", text:"Participe da comunhão com outros irmãos na Igreja e nas células."},
+  {title:"Ande em Obediência", text:"Procure alinhar sua vida com a Palavra de Deus e viva em obediência."},
+  {title:"Esteja aberto e disponível", text:"Seja sensível aos sussurros do Espírito e siga Sua orientação."},
+  {title:"Busca contínua", text:"Ser cheio do Espírito Santo é um processo contínuo de busca e recebimento."}
+];
+
+/* Escala */
+const SCHEDULE = [
+  {date:"05/09", ministry:"Ministério de Oração (Busca de Poder)"},
+  {date:"12/09", ministry:"Ministério de Administração, Tesouraria e Visitação"},
+  {date:"19/09", ministry:"Ministério de Louvor"},
+  {date:"26/09", ministry:"Ministério da Terceira Idade + Ministério da Criança"},
+  {date:"03/10", ministry:"Ministério de Oração (Busca de Poder)"},
+  {date:"10/10", ministry:"Ministério da Família"},
+  {date:"17/10", ministry:"Sociedade de Mulheres"},
+  {date:"24/10", ministry:"Ministério do Discipulado"},
+  {date:"31/10", ministry:"Ministério de Trabalho com Pessoas Surdas"},
+  {date:"07/11", ministry:"Sociedade de Jovens"},
+  {date:"14/11", ministry:"Sociedade de Juvenis + Artes Cênicas"},
+  {date:"21/11", ministry:"Ministério de Ação Social + Ministério de Cozinha"},
+  {date:"28/11", ministry:"Ministério de Sociabilidade e Santuário"},
+  {date:"05/12", ministry:"Ministério de Oração"},
+  {date:"12/12", ministry:"Ministério da Diaconia + Sociedade de Homens"},
+  {date:"19/12", ministry:"Ministério de Expansão Missionária + Consolidação"},
+  {date:"26/12", ministry:"Ministério de Mídia + Escola Dominical"}
+];
+
+/* Sobre (pré-preenchido conforme solicitado) */
+const ABOUT_TEXT = `Somos uma igreja relevante, o lugar ideal para você e sua família. <strong>Vem viver em família!</strong>
+<br><br><strong>📅 Dias de Culto:</strong><br>
+🕢 Terça-feira – 19h30<br>
+🕖 Domingo – 09h00<br>
+🕖 Domingo - 19h00<br><br>
+Venha nos Visitar!<br>
+Av. Perimetral Norte, 264 - Cidade Alegria, Resende - RJ
+`;
+
+/* Missão (texto fornecido por você) */
+const MISAO_TEXT = `<h3>A Semente que se Espalha: Uma Missão para Cada Coração</h3>
+<p>Em um mundo que muitas vezes nos faz sentir pequenos ou perdidos, a mensagem de Deus é um lembrete poderoso: você não está sozinho. A Bíblia nos conta a história de um amor tão vasto que não se prende a um só lugar, mas transborda e se espalha, como sementes levadas pelo vento para semear vida em novos solos.</p>
+<p>Essa é a essência do Ministério de Expansão Missionária. Não é apenas sobre ir para lugares distantes, mas sobre a missão de levar a esperança de Cristo a cada canto da nossa comunidade, da nossa cidade, e até aos confins da Terra. É a crença de que o amor de Deus é para todos e que a salvação, oferecida pela graça, está disponível para quem a recebe.</p>
+<p>Jesus Cristo é o centro dessa missão. Ele nos mostrou o caminho através de sua vida, morte e ressurreição. Ele não esperou que viéssemos até Ele; Ele veio até nós. Seu sacrifício na cruz é a prova máxima de que Deus deseja um relacionamento com a humanidade. E, ao aceitar essa graça, somos chamados a responder com fé e, mais importante, a compartilhar essa boa notícia.</p>
+<p>A nossa fé, a teologia reformada protestante metodista, nos ensina que a graça de Deus é a base de tudo. É uma graça que nos precede (graça preveniente), nos capacita a responder (graça justificadora) e nos transforma ao longo da vida (graça santificadora). Essa graça nos liberta para amar a Deus e ao nosso próximo, ativamente. Não é um destino final, mas um caminho contínuo de crescimento em Cristo.</p>
+<p>O Espírito Santo nos convida a colaborar com essa obra. A missão não é um fardo, mas um privilégio. Ao abrir nosso coração e nossas vidas para a mensagem de Cristo, somos impulsionados a ser parte de algo muito maior. Somos convidados a ser missionários onde quer que estejamos — no trabalho, na escola, em nossa família e com nossos amigos. A missão começa no nosso próprio testemunho de vida.</p>
+<p>O chamado para a expansão missionária é, em última análise, o chamado para sermos canais do amor de Deus. É um convite para você e para mim. Onde podemos ser uma luz? Onde podemos semear uma palavra de esperança? A missão está mais perto do que você imagina. Está em cada oportunidade de estender a mão, de oferecer perdão e de compartilhar a alegria que encontramos em Jesus.</p>
+<p>Estamos todos nessa jornada juntos, espalhando a semente do Evangelho, confiando que Deus fará a colheita em cada coração que Ele tocar. Que essa missão comece hoje, em você.</p>
+`;
+
+/* Versículos (extraídos do TXT da Bíblia que você enviou) - Almeida Corrigida/Fiel (texto extraído do arquivo)
+   Chave: "Referência" como aparece no boletim (ex.: "João 14:26")
+*/
+const VERSES_MAP = {
+"João 14:26":"Mas o Ajudador, o Espírito Santo a quem o Pai enviará em meu nome, esse vos ensinará todas as coisas, e vos fará lembrar de tudo quanto eu vos tenho dito.",
+"Isaías 11:2":"E repousará sobre ele o Espírito do Senhor, o espírito de sabedoria e de entendimento, o espírito de conselho e de fortaleza, o espírito de conhecimento e de temor do Senhor.",
+"Atos 1:8":"Mas recebereis poder, ao descer sobre vós o Espírito Santo, e ser-me-eis testemunhas, tanto em Jerusalém, como em toda a Judéia e Samaria, e até os confins da terra.",
+"Atos 10:44":"Enquanto Pedro ainda dizia estas coisas, desceu o Espírito Santo sobre todos os que ouviam a palavra.",
+"Romanos 8:26":"Do mesmo modo também o Espírito nos ajuda na fraqueza; porque não sabemos o que havemos de pedir como convém, mas o Espírito mesmo intercede por nós com gemidos inexprimíveis.",
+"Romanos 8:16":"O Espírito mesmo testifica com o nosso espírito que somos filhos de Deus;",
+"Efésios 5:18":"E não vos embriagueis com vinho, no qual há devassidão, mas enchei-vos do Espírito;",
+"Efésios 3:16":"para que, segundo as riquezas da sua glória, vos conceda que sejais robustecidos com poder pelo seu Espírito no homem interior;",
+"Gálatas 5:16":"Digo, porém: Andai pelo Espírito, e não satisfareis a concupiscência da carne.",
+"João 15:26":"Quando vier o Ajudador, que eu vos enviarei da parte do Pai, o Espírito da verdade, que procede do Pai, ele dará testemunho de mim;",
+"João 16:13":"Quando vier, porém, aquele, o Espírito da verdade, ele vos guiará a toda a verdade; porque não falará por si mesmo, mas dirá tudo o que ouvir, e vos anunciará o que há de vir.",
+"Atos 8:29":"Disse o Espírito a Filipe: Aproxima-te e ajunta-te a esse carro.",
+"Atos 4:31":"E, tendo eles orado, tremeu o lugar em que estavam reunidos; e todos foram cheios do Espírito Santo, e anunciavam a palavra de Deus com ousadia.",
+"1 João 2:20":"Ora, vós tendes a unção da parte do Santo, e todos tendes conhecimento.",
+"1 Coríntios 2:10":"Porque Deus no-las revelou pelo seu Espírito; pois o Espírito esquadrinha todas as coisas, mesmo as profundezas de Deus.",
+"Romanos 15:13":"Ora, o Deus de esperança vos encha de todo o gozo e paz na vossa fé, para que abundeis na esperança pelo poder do Espírito Santo.",
+"Romanos 8:14":"Pois todos os que são guiados pelo Espírito de Deus, esses são filhos de Deus.",
+"Gálatas 5:22-23":"Mas o fruto do Espírito é: o amor, o gozo, a paz, a longanimidade, a benignidade, a bondade, a fidelidade, a mansidão, o domínio próprio. Contra estas coisas não há lei.",
+"Atos 13:2":"Enquanto ministravam ao Senhor e jejuavam, disse o Espírito Santo: Separai-me, agora, a Barnabé e a Saulo para a obra a que os tenho chamado.",
+"Atos 1:4":"E, estando com eles, ordenou-lhes que não se ausentassem de Jerusalém, mas que esperassem a promessa do Pai, a qual, disse ele, ouvistes de mim.",
+"Lucas 11:13":"Se, pois, vós sendo maus, sabeis dar boas dádivas aos vossos filhos, quanto mais dará o Pai celestial o Espírito Santo àqueles que lho pedirem?",
+"1 Coríntios 12:4-7":"Ora, há diversidade de dons, mas o Espírito é o mesmo. E há diversidade de ministérios, mas o Senhor é o mesmo. E há diversidade de operações, mas é o mesmo Deus que opera tudo em todos.",
+"2 Coríntios 3:17":"Ora, o Senhor é o Espírito; e, onde está o Espírito do Senhor, aí há liberdade.",
+"Judas 1:20":"Mas vós, amados, edificando-vos sobre a vossa mais santa fé, orando no Espírito Santo, conservai-vos na caridade de Deus;",
+"João 7:38-39":"Quem crê em mim, como diz a Escritura, do seu interior manarão rios de água viva. Ora, isto disse ele do Espírito que haviam de receber os que cressem nele; porque ainda não havia vindo o Espírito Santo, porquanto Jesus não fora ainda glorificado.",
+"Efésios 4:30":"E não entristeçais o Espírito Santo de Deus, no qual fostes selados para o dia da redenção.",
+"Atos 2:4":"E todos ficaram cheios do Espírito Santo, e começaram a falar noutras línguas, conforme o Espírito lhes concedia que falassem.",
+"Tito 3:5-6":"Não por obras de justiça praticadas por nós, mas segundo sua misericórdia nos salvou, mediante o lavar regenerador e a renovação do Espírito Santo, que derramou por nós abundantemente, por Jesus Cristo nosso Salvador;",
+"1 Tessalonicenses 5:19":"Não extingais o Espírito;"
+};
+
+/* Estado inicial */
+const STORAGE_KEY = "boletim_complete_final_v2";
+let state = loadState() || {
+  churchName: "Igreja Metodista Cidade Alegria",
+  tagline: "No poder do Espírito Santo",
+  monthBadge: "Setembro 2025",
+  pastoralVerse: PASTORAL_VERSE,
+  pastoralHTML: PASTORAL_TEXT,
+  cells: CELLS,
+  steps: STEPS,
+  meditation: MEDITATION_ROWS,
+  schedule: SCHEDULE,
+  about: ABOUT_TEXT,
+  missaoHTML: MISAO_TEXT,
+  youtubeChannel: "gracadigitalmusic",
+  logoDataUrl: null,
+  sections: [], // seções custom
+  featuredVideoId: "", // editar manualmente via admin
+  versesMap: VERSES_MAP,
+  lastUpdated: null
+};
+
+function loadState(){
+  try{ const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : null; }catch(e){return null;}
+}
+function saveState(){
+  state.lastUpdated = new Date().toLocaleString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  setLastUpdatedUI();
+  showToast("Salvo");
+}
+
+/* ============================
+   Renderers
+   ============================ */
+function renderAll(){
+  renderHeader();
+  renderMenu();
+  renderPastoral();
+  renderCells();
+  renderSteps();
+  renderMeditationTable();
+  renderSchedule();
+  renderAbout();
+  renderMission();
+  renderFeaturedVideo();
+  renderCustomSections();
+  setLastUpdatedUI();
+}
+
+function renderHeader(){
+  document.getElementById("monthBadge").textContent = state.monthBadge;
+  document.getElementById("tagline").textContent = state.tagline;
+  if(state.logoDataUrl) document.getElementById("siteLogo").src = state.logoDataUrl;
+  renderHighlightVerseOfToday();
+}
+
+function renderMenu(){
+  const menu = document.getElementById("menuNav");
+  const searchBlock = menu.querySelector('.search');
+  menu.innerHTML = "";
+  const items = [
+    {id:"sec-pastoral",title:"Pastoral"},
+    {id:"sec-celulas",title:"Células"},
+    {id:"sec-missao",title:"Missão"},
+    {id:"sec-steps",title:"Passos"},
+    {id:"sec-meditation",title:"Meditação"},
+    {id:"sec-sanct",title:"Santificação"}
+  ];
+  (state.sections || []).forEach(s=>{
+    const anchorId = s.id || slugify("custom_"+(s.title||""));
+    items.push({id:anchorId, title: s.title || "Seção"});
+  });
+  items.forEach(it=>{
+    const a = document.createElement("a"); a.href="#"+it.id; a.innerText = it.title;
+    a.addEventListener("click",(e)=>{ e.preventDefault(); document.querySelector("#"+it.id)?.scrollIntoView({behavior:"smooth",block:"start"}); });
+    menu.appendChild(a);
+  });
+  if(searchBlock){ menu.appendChild(searchBlock); } else {
+    const sdiv = document.createElement('div'); sdiv.className='search';
+    sdiv.innerHTML = '<input type="search" id="cellSearch" placeholder="Buscar célula, bairro, líder..." /><button class="search-btn" id="cellSearchBtn" title="Buscar"><i class="fas fa-magnifying-glass"></i></button>';
+    menu.appendChild(sdiv);
+  }
+}
+
+function renderPastoral(){
+  document.getElementById("verseText").textContent = state.pastoralVerse;
+  document.getElementById("pastoralContent").innerHTML = state.pastoralHTML;
+}
+
+function renderCells(){
+  const wrap = document.getElementById("cellsGrid"); wrap.innerHTML = "";
+  const q = (document.getElementById('cellSearch')?.value||"").toLowerCase().trim();
+  let firstMatchEl = null;
+  state.cells.forEach(g=>{
+    const titleMatch = g.title.toLowerCase().includes(q);
+    const itemsFiltered = q ? g.items.filter(i=> i.toLowerCase().includes(q)) : g.items.slice();
+    if(q && !titleMatch && itemsFiltered.length===0) return;
+    const div = document.createElement("div"); div.className="cell-card";
+    div.innerHTML = `<h4>${g.title}</h4><ul class="cell-list">${itemsFiltered.map(i=>`<li>${highlight(i,q)}</li>`).join("")}</ul>`;
+    wrap.appendChild(div);
+    if(!firstMatchEl && q && (titleMatch || itemsFiltered.length>0)){
+      firstMatchEl = div;
+    }
+  });
+  if(window.__focusSearchResult && firstMatchEl){
+    firstMatchEl.scrollIntoView({behavior:"smooth", block:"start"});
+    firstMatchEl.setAttribute('tabindex','-1');
+    firstMatchEl.focus({preventScroll:true});
+  }
+  window.__focusSearchResult = false;
+}
+
+function renderSteps(){
+  document.getElementById("stepsList").innerHTML = state.steps.map(s=>`<li><strong>${s.title}</strong><p class="muted">${s.text}</p></li>`).join("");
+}
+
+function renderMeditationTable(){
+  const tbody = document.getElementById("medTableBody"); tbody.innerHTML = "";
+  state.meditation.forEach(r=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderSchedule(){
+  const wrap = document.getElementById("scheduleGrid"); wrap.innerHTML = "";
+  state.schedule.forEach(s=>{
+    const d = document.createElement("div"); d.className="schedule-item";
+    d.innerHTML = `<div style="font-weight:900">${s.date}</div><div style="margin-top:6px">${s.ministry}</div>`;
+    wrap.appendChild(d);
+  });
+}
+
+function renderCustomSections(){
+  const host = document.getElementById('customSections'); host.innerHTML = '';
+  (state.sections||[]).forEach(sec=>{
+    const anchorId = sec.id || slugify("custom_"+(sec.title||""));
+    const wrap = document.createElement('section'); wrap.className='section'; wrap.id = anchorId;
+    if(sec.type === 'video' && sec.videoId){
+      wrap.innerHTML = `<h2><i class="fas fa-video"></i> ${sec.title||'Vídeo'}</h2><div style="aspect-ratio:16/9"><iframe width="100%" height="100%" src="https://www.youtube.com/embed/${sec.videoId}" title="YouTube video" frameborder="0" allowfullscreen></iframe></div>`;
+    } else {
+      wrap.innerHTML = `<h2><i class="fas fa-book-open"></i> ${sec.title||'Seção'}</h2><div>${sec.content||'<p>Novo conteúdo</p>'}</div>`;
+    }
+    host.appendChild(wrap);
+  });
+}
+
+function renderAbout(){ document.getElementById("aboutBox").innerHTML = state.about || ""; }
+
+function renderMission(){ document.getElementById("missaoContent").innerHTML = state.missaoHTML || ""; }
+
+function renderFeaturedVideo(){
+  const iframe = document.getElementById('featuredVideoFrame');
+  iframe.src = state.featuredVideoId ? `https://www.youtube.com/embed/${state.featuredVideoId}` : '';
+}
+
+function setLastUpdatedUI(){ /* intentionally empty - removed visual "Última atualização" per request */ }
+
+/* Versículo do dia */
+function getTodayRef(){
+  const now = new Date();
+  const day = now.getDate();
+  for(const row of state.meditation){
+    const d1 = parseInt(row[0],10), d2 = parseInt(row[2],10);
+    if(d1 === day) return row[1];
+    if(d2 === day) return row[3];
+  }
+  return null;
+}
+function renderHighlightVerseOfToday(){
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2,"0"), mm = String(now.getMonth()+1).padStart(2,"0");
+  const small = document.querySelector("#highlightVerse small");
+  if(small) small.textContent = `📖 Versículo para Meditação de Hoje (${dd}/${mm})`;
+  const ref = getTodayRef();
+  const elRef = document.querySelector("#highlightVerse .verse-ref");
+  const elText = document.getElementById("verseTextFull");
+  if(ref){
+    elRef.textContent = ref;
+    const verseTxt = state.versesMap && state.versesMap[ref];
+    if(verseTxt && verseTxt.trim()){
+      elText.textContent = verseTxt.trim();
+    }else{
+      elText.textContent = "— cole o texto deste versículo no Painel (Configurações) ou importe o .txt para exibir aqui —";
+    }
+  }else{
+    elRef.textContent = state.pastoralVerse;
+    elText.textContent = "";
+  }
+  const helper = document.getElementById("todayRefHelper");
+  if(helper) helper.textContent = ref ? `Referência do dia detectada: ${ref}` : "Referência do dia não encontrada (usando versículo da seção Pastoral).";
+}
+
+/* Toast */
+function showToast(msg, isError){
+  const host = document.getElementById("toast");
+  const el = document.createElement("div");
+  el.className = "toast" + (isError ? " error" : "");
+  el.textContent = msg;
+  host.appendChild(el);
+  setTimeout(()=>el.remove(), 3000);
+}
+
+/* Tema + PDF */
+document.getElementById("btnTheme").addEventListener("click", ()=>{
+  document.documentElement.classList.toggle("dark");
+  const icon = document.querySelector("#btnTheme i");
+  icon.className = document.documentElement.classList.contains("dark") ? "fas fa-sun" : "fas fa-moon";
+  localStorage.setItem("boletim_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+});
+if(localStorage.getItem("boletim_theme")==="dark"){ document.documentElement.classList.add("dark"); document.querySelector("#btnTheme i").className="fas fa-sun"; }
+
+document.getElementById("btnPdf").addEventListener("click", ()=>{
+  showToast("Gerando PDF...");
+  const element = document.getElementById("mainContent");
+  html2pdf().set({
+    margin:10,
+    filename:'boletim_na_dependencia_do_espirito_set_2025.pdf',
+    image:{type:'jpeg',quality:0.98},
+    html2canvas:{scale:2,useCORS:true},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
+  }).from(element).save().then(()=>showToast("PDF gerado com sucesso!"));
+});
+
+/* ============================
+   ADMIN
+   ============================ */
+const adminPanel = document.getElementById("adminPanel");
+const adminLogin = document.getElementById("adminLogin");
+const adminEditor = document.getElementById("adminEditor");
+const PASSWORD = "1234@5678";
+let quill;
+
+document.getElementById("btnAdmin").addEventListener("click", ()=>{
+  adminPanel.style.display = "grid";
+  adminPanel.setAttribute("aria-hidden","false");
+  adminLogin.classList.remove("hidden");
+  adminEditor.classList.add("hidden");
+  setTimeout(()=>document.getElementById("adminPassword").focus(),50);
+});
+document.getElementById("btnAdminClose").addEventListener("click", ()=>{
+  adminPanel.style.display = "none";
+  adminPanel.setAttribute("aria-hidden","true");
+});
+document.getElementById("btnAdminLogout").addEventListener("click", ()=>{
+  adminEditor.classList.add("hidden");
+  adminLogin.classList.remove("hidden");
+  document.getElementById("adminPassword").value="";
+  showToast("Você saiu do painel");
+});
+
+function ensureQuill(){
+  if(!quill){
+    quill = new Quill('#editor', {
+      theme:'snow',
+      modules:{
+        toolbar: [
+          ['bold','italic','underline'],
+          [{ 'list':'ordered' },{'list':'bullet'}],
+          ['link','image','video']
+        ]
+      }
+    });
+  }
+}
+
+/* login */
+document.getElementById("btnLogin").addEventListener("click", ()=>{
+  const pass = document.getElementById("adminPassword").value.trim();
+  if(pass === PASSWORD){
+    adminLogin.classList.add("hidden");
+    adminEditor.classList.remove("hidden");
+    ensureQuill();
+    populateSectionSelect();
+    fillEditorForSelected();
+    document.getElementById("inpYouTubeChannel").value = state.youtubeChannel || "";
+    document.getElementById("inpChurchName").value = state.churchName || "";
+    document.getElementById("inpAbout").value = state.about || "";
+    document.getElementById("inpFeaturedVideo").value = state.featuredVideoId ? ("https://www.youtube.com/watch?v="+state.featuredVideoId) : "";
+    const ref = getTodayRef();
+    document.getElementById("todayRefHelper").textContent = ref ? `Referência do dia detectada: ${ref}` : "Referência do dia não encontrada (usando versículo da seção Pastoral).";
+    document.getElementById("inpTodayVerseText").value = ref ? (state.versesMap[ref] || "") : "";
+    if(state.logoDataUrl) document.getElementById("siteLogo").src = state.logoDataUrl;
+    refreshSectionsList();
+    showToast("Login realizado");
+  } else showToast("Senha incorreta", true);
+});
+
+/* Inserir imagem no editor via input (dataURL) */
+document.getElementById("btnInsertImage").addEventListener("click", ()=>{
+  const input = document.getElementById("imageUpload");
+  const file = input.files && input.files[0];
+  if(!file){ showToast("Escolha uma imagem primeiro", true); return; }
+  const reader = new FileReader();
+  reader.onload = (e)=>{
+    const range = quill.getSelection(true);
+    quill.insertEmbed(range ? range.index : 0, 'image', e.target.result, 'user');
+    quill.setSelection((range ? range.index : 0)+1, 0);
+    showToast("Imagem inserida");
+  };
+  reader.readAsDataURL(file);
+});
+
+/* tabs */
+document.querySelectorAll(".tab-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=> {
+    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const ids = ["tabContent","tabSections","tabConfig"];
+    ids.forEach(id=>document.getElementById(id).classList.add("hidden"));
+    document.getElementById(btn.dataset.tab).classList.remove("hidden");
+    populateSectionSelect();
+    refreshSectionsList();
+  });
+});
+
+/* populate select */
+function populateSectionSelect(){
+  const sel = document.getElementById("sectionSelect");
+  const current = sel.value;
+  sel.innerHTML = "";
+  const options = [
+    {k:"pastoral",label:"Mensagem Pastoral"},
+    {k:"celulas",label:"Células da Semana"},
+    {k:"missao",label:"Ministério de Expansão Missionária"},
+    {k:"steps",label:"Passos de Dependência"},
+    {k:"meditation",label:"Textos para Meditação"},
+    {k:"sanct",label:"Santificação / Escala"},
+    {k:"about",label:"Sobre (Texto/Contatos)"}
+  ];
+  (state.sections || []).forEach(s=>{
+    options.push({k:s.id || slugify("custom_"+(s.title||"")), label: "Seção: "+(s.title||"Sem título"), custom:true});
+  });
+  options.forEach(o=>{
+    const opt = document.createElement("option");
+    opt.value=o.k; opt.textContent=o.label; opt.dataset.custom = o.custom ? "1" : "0";
+    sel.appendChild(opt);
+  });
+  if(current && [...sel.options].some(o=>o.value===current)) sel.value = current;
+}
+
+/* fill editor per section */
+document.getElementById("sectionSelect").addEventListener("change", fillEditorForSelected);
+function fillEditorForSelected(){
+  ensureQuill();
+  const key = document.getElementById("sectionSelect").value;
+  const isCustom = Array.from(document.getElementById("sectionSelect").selectedOptions)[0]?.dataset?.custom === "1";
+  document.getElementById("videoUrl").value = "";
+  if(!isCustom){
+    if(key === "pastoral"){ quill.root.innerHTML = state.pastoralHTML; }
+    else if(key === "celulas"){ quill.root.innerHTML = state.cells.map(g=>`<h4>${g.title}</h4><ul>${g.items.map(i=>`<li>${i}</li>`).join("")}</ul>`).join(""); }
+    else if(key === "missao"){ quill.root.innerHTML = state.missaoHTML || ""; }
+    else if(key === "steps"){ quill.root.innerHTML = state.steps.map(s=>`<h4>${s.title}</h4><p>${s.text}</p>`).join(""); }
+    else if(key === "meditation"){ quill.root.innerHTML = "<ul>" + state.meditation.map(r=>`<li>${r[0]} — ${r[1]} &nbsp;&nbsp; ${r[2]} — ${r[3]}</li>`).join("") + "</ul>"; }
+    else if(key === "sanct"){ quill.root.innerHTML = "<ul>" + state.schedule.map(s=>`<li>${s.date} — ${s.ministry}</li>`).join("") + "</ul>"; }
+    else if(key === "about"){ quill.root.innerHTML = state.about || "<p>Sobre a igreja...</p>"; }
+  } else {
+    const idx = (state.sections||[]).findIndex(s => (s.id || slugify("custom_"+(s.title||""))) === key);
+    const sec = state.sections[idx];
+    if(sec?.type === "video" && sec.videoId){
+      quill.root.innerHTML = `<p>Seção de vídeo: ${sec.title||"Vídeo"}</p><p>Link: https://www.youtube.com/watch?v=${sec.videoId}</p>`;
+    } else {
+      quill.root.innerHTML = sec?.content || "<p>Novo conteúdo</p>";
+    }
+  }
+}
+
+/* Save seção (mantém aba e seleção) */
+document.getElementById("btnSaveSection").addEventListener("click", ()=>{
+  const sel = document.getElementById("sectionSelect");
+  const selectedKey = sel.value;
+  const selectedTab = document.querySelector(".tab-btn.active")?.dataset?.tab || "tabContent";
+  const isCustom = Array.from(sel.selectedOptions)[0]?.dataset?.custom === "1";
+  const html = quill.root.innerHTML;
+  const videoLink = document.getElementById("videoUrl").value.trim();
+  const videoId = extractYoutubeId(videoLink);
+  if(!isCustom){
+    if(selectedKey === "pastoral"){ state.pastoralHTML = html; }
+    else if(selectedKey === "celulas"){ parseCellsFromHTML(html); }
+    else if(selectedKey === "missao"){ state.missaoHTML = html; }
+    else if(selectedKey === "steps"){ parseStepsFromHTML(html); }
+    else if(selectedKey === "meditation"){ parseMeditFromHTML(html); }
+    else if(selectedKey === "sanct"){ parseScheduleFromHTML(html); }
+    else if(selectedKey === "about"){ state.about = quill.root.innerHTML; }
+  } else {
+    const idx = (state.sections||[]).findIndex(s => (s.id || slugify("custom_"+(s.title||""))) === selectedKey);
+    if(idx >= 0){
+      if(state.sections[idx].type === "video"){
+        if(videoId) state.sections[idx].videoId = videoId;
+        const tmp = document.createElement('div'); tmp.innerHTML = html;
+        const maybeH2 = tmp.querySelector('h2');
+        if(maybeH2) state.sections[idx].title = maybeH2.textContent.trim();
+      } else {
+        state.sections[idx].content = html;
+      }
+    }
+  }
+  if(videoId && !isCustom){
+    state.sections = state.sections || [];
+    state.sections.push({type:"video", videoId, title:"Vídeo adicionado", id: slugify("custom_video_"+Date.now())});
+  }
+  const logoInput = document.getElementById("logoUpload");
+  if(logoInput.files && logoInput.files[0]){
+    const fr = new FileReader();
+    fr.onload = (e)=>{ state.logoDataUrl = e.target.result; document.getElementById("siteLogo").src = state.logoDataUrl; saveState(); renderAll(); afterSaveRestore(selectedTab, selectedKey); };
+    fr.readAsDataURL(logoInput.files[0]);
+  } else {
+    saveState();
+    renderAll();
+    afterSaveRestore(selectedTab, selectedKey);
+  }
+});
+
+function afterSaveRestore(tabId, sectionKey){
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+  const tabBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+  if(tabBtn) tabBtn.classList.add("active");
+  ["tabContent","tabSections","tabConfig"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+  document.getElementById(tabId).classList.remove("hidden");
+  populateSectionSelect();
+  const sel = document.getElementById("sectionSelect");
+  if(sectionKey && [...sel.options].some(o=>o.value===sectionKey)) sel.value = sectionKey;
+  fillEditorForSelected();
+}
+
+/* Parse helpers */
+function parseCellsFromHTML(html){
+  const tmp = document.createElement("div"); tmp.innerHTML = html;
+  const groups = []; const h4s = tmp.querySelectorAll("h4");
+  if(h4s.length){
+    h4s.forEach(h=>{
+      const title = h.textContent.trim();
+      const next = h.nextElementSibling && h.nextElementSibling.tagName==="UL" ? h.nextElementSibling : null;
+      const items = next ? Array.from(next.querySelectorAll("li")).map(li=>li.textContent.trim()) : [];
+      if(title || items.length) groups.push({title, items});
+    });
+  } else {
+    const ul = tmp.querySelector("ul");
+    if(ul) groups.push({title:"Células", items: Array.from(ul.querySelectorAll("li")).map(li=>li.textContent.trim())});
+  }
+  if(groups.length) state.cells = groups;
+}
+function parseStepsFromHTML(html){
+  const tmp = document.createElement("div"); tmp.innerHTML = html;
+  const h4s = tmp.querySelectorAll("h4"); const arr = [];
+  h4s.forEach(h=>{
+    const t = h.textContent.trim();
+    const p = h.nextElementSibling && h.nextElementSibling.tagName==="P" ? h.nextElementSibling.textContent.trim() : "";
+    arr.push({title:t, text:p});
+  });
+  if(arr.length) state.steps = arr;
+}
+function parseMeditFromHTML(html){
+  const tmp = document.createElement("div"); tmp.innerHTML = html;
+  const lis = tmp.querySelectorAll("li"); const rows = [];
+  lis.forEach(li=>{
+    const txt = li.textContent.trim();
+    const m = txt.match(/^(\d+)\s*[—–-]\s*(.+?)\s+(\d+)\s*[—–-]\s*(.+)$/);
+    if(m){ rows.push([m[1], m[2], m[3], m[4]]); }
+  });
+  if(rows.length) state.meditation = rows;
+}
+function parseScheduleFromHTML(html){
+  const tmp = document.createElement("div"); tmp.innerHTML = html;
+  const lis = tmp.querySelectorAll("li");
+  const arr = Array.from(lis).map(li=>{
+    const txt = li.textContent.trim();
+    const parts = txt.split(/[–—-]/);
+    return {date: parts[0] ? parts[0].trim() : txt, ministry: parts[1] ? parts[1].trim() : ""};
+  });
+  if(arr.length) state.schedule = arr;
+}
+
+/* Seções personalizadas */
+document.getElementById("btnAddSection").addEventListener("click", ()=>{
+  const title = document.getElementById("newSectionTitle").value.trim();
+  if(!title){ showToast("Insira o título da nova seção", true); return; }
+  state.sections = state.sections || [];
+  const idAnchor = slugify("custom_"+title+"_"+Date.now());
+  state.sections.push({id:idAnchor, title, content:"<p>Novo conteúdo</p>"});
+  saveState();
+  renderAll();
+  populateSectionSelect();
+  refreshSectionsList();
+  document.getElementById("newSectionTitle").value="";
+  showToast("Seção criada");
+});
+function refreshSectionsList(){
+  const wrap = document.getElementById("sectionsList"); wrap.innerHTML = "";
+  (state.sections || []).forEach((s, idx)=>{
+    const div = document.createElement("div");
+    div.style.display="flex"; div.style.justifyContent="space-between"; div.style.alignItems="center"; div.style.marginBottom="8px";
+    div.innerHTML = `<div style="font-weight:800">${s.title}</div>`;
+    const btn = document.createElement("button");
+    btn.className="btn btn-plain"; btn.textContent="Remover";
+    btn.addEventListener("click", ()=>{
+      if(confirm("Remover seção?")){
+        state.sections.splice(idx,1);
+        saveState(); renderAll(); refreshSectionsList(); populateSectionSelect();
+        showToast("Seção removida");
+      }
+    });
+    div.appendChild(btn); wrap.appendChild(div);
+  });
+}
+
+/* Config: salvar + importar versículos */
+document.getElementById("btnSaveConfig").addEventListener("click", ()=>{
+  const ch = document.getElementById("inpYouTubeChannel").value.trim();
+  if(ch) state.youtubeChannel = ch;
+  const church = document.getElementById("inpChurchName").value.trim();
+  if(church) state.churchName = church;
+  const about = document.getElementById("inpAbout").value.trim();
+  if(about) state.about = about;
+  const videoLink = document.getElementById("inpFeaturedVideo").value.trim();
+  const vid = extractYoutubeId(videoLink);
+  if(vid) state.featuredVideoId = vid;
+  const ref = getTodayRef();
+  const vtxt = document.getElementById("inpTodayVerseText").value;
+  if(ref){
+    state.versesMap = state.versesMap || {};
+    if(vtxt && vtxt.trim()){
+      state.versesMap[ref] = vtxt.trim();
+    } else {
+      delete state.versesMap[ref];
+    }
+  }
+  saveState(); renderAll(); populateSectionSelect();
+  showToast("Configurações salvas");
+});
+
+document.getElementById("btnImportVerses").addEventListener("click", ()=>{
+  const raw = document.getElementById("bulkVerses").value.trim();
+  if(!raw){ showToast("Cole linhas no formato: Referência = Texto", true); return; }
+  const lines = raw.split(/\r?\n/);
+  let count=0;
+  state.versesMap = state.versesMap || {};
+  lines.forEach(line=>{
+    const m = line.match(/^\s*(.+?)\s*=\s*(.+)\s*$/);
+    if(m){ state.versesMap[m[1].trim()] = m[2].trim(); count++; }
+  });
+  saveState(); renderHighlightVerseOfToday();
+  showToast(`Versos importados: ${count}`);
+});
+document.getElementById("btnClearVerses").addEventListener("click", ()=>{
+  if(!confirm("Limpar todos os textos de versículos salvos?")) return;
+  state.versesMap = {};
+  saveState(); renderHighlightVerseOfToday();
+  showToast("Mapa de versículos limpo");
+});
+
+/* Logo upload */
+document.getElementById("logoUpload").addEventListener("change", (e)=>{
+  const f = e.target.files[0]; if(!f) return;
+  const fr = new FileReader();
+  fr.onload = (ev)=>{ state.logoDataUrl = ev.target.result; document.getElementById("siteLogo").src = state.logoDataUrl; saveState(); renderAll(); };
+  fr.readAsDataURL(f);
+});
+
+/* Busca: botão e ENTER */
+function triggerCellSearchFocus(){
+  window.__focusSearchResult = true;
+  renderCells();
+}
+document.addEventListener('keydown', function(e){
+  if(document.activeElement && document.activeElement.id === 'cellSearch' && e.key === 'Enter'){
+    e.preventDefault();
+    triggerCellSearchFocus();
+  }
+});
+document.getElementById('cellSearchBtn').addEventListener('click', triggerCellSearchFocus);
+
+/* Util */
+function extractYoutubeId(url){
+  if(!url) return null;
+  try{
+    const u = new URL(url);
+    if(u.hostname.includes('youtu.be')) return u.pathname.replace('/','').split('?')[0];
+    if(u.hostname.includes('youtube.com')){
+      const v = u.searchParams.get('v'); if(v) return v.split('&')[0];
+      const path = u.pathname.split('/');
+      const i = path.indexOf('embed');
+      if(i>=0 && path[i+1]) return path[i+1];
+    }
+    return null;
+  }catch(e){
+    if(url.includes("youtube.com") || url.includes("youtu.be")){
+      const parts = url.split("v=")[1] || url.split("/").pop();
+      return (parts || "").split("&")[0];
+    }
+    return null;
+  }
+}
+function slugify(t){
+  return (t||"").toString().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || ("sec-"+Date.now());
+}
+function highlight(text, q){
+  if(!q) return text;
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`,'ig');
+  return text.replace(re,'<mark>$1</mark>');
+}
+
+/* Acessibilidade & Init */
+document.addEventListener("keydown", (e)=>{ if(e.key === "Escape" && adminPanel.style.display === "grid"){ adminPanel.style.display = "none"; }});
+function init(){
+  if(!loadState()){ saveState(); }
+  renderAll();
+  if(localStorage.getItem("boletim_theme")==="dark"){ document.documentElement.classList.add("dark"); document.querySelector("#btnTheme i").className="fas fa-sun"; }
+  populateSectionSelect();
+  refreshSectionsList();
+}
+init();
+</script>
+</body>
+</html>
